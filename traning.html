@@ -141,11 +141,12 @@ nav.main a.nav-strong{font-weight:800}
 .vl{margin-top:22px;padding:14px 18px;border-left:3px solid var(--vocal);background:rgba(255,255,255,.6);border-radius:0 12px 12px 0}
 .vl b{color:var(--vocal)}
 .prod .copy .vl p{color:var(--ink)}
-.parts{margin-top:26px;display:grid;gap:10px}
-.part{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:baseline}
-.part .n{font-family:var(--f-display);font-size:1.8rem;line-height:1;color:var(--signal)}
-.part b{font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.9rem}
-.part span{grid-column:2;color:var(--ink-soft);font-size:.95rem}
+.parts{margin-top:28px;display:grid;gap:0}
+.part{display:grid;grid-template-columns:2.2rem minmax(0,1fr);gap:2px 16px;align-items:start;padding:14px 0;border-top:1px solid var(--line)}
+.part:last-child{border-bottom:1px solid var(--line)}
+.part .n{grid-column:1;grid-row:1/span 2;font-family:var(--f-display);font-size:2rem;line-height:1;color:var(--signal);text-align:center}
+.part b{grid-column:2;font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.9rem}
+.part span:not(.n){grid-column:2;color:var(--ink-soft);font-size:.95rem}
 .quote{margin:28px 0 0;padding:0;font-family:var(--f-quote);font-style:italic;color:var(--vocal);font-size:clamp(1.2rem,2vw,1.5rem);line-height:1.45}
 .quote cite{display:block;margin-top:10px;font-family:var(--f-label);font-style:normal;font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;color:var(--ink-soft)}
 
@@ -197,7 +198,7 @@ footer a:hover{opacity:1}
       <a class="hide-sm hide-lg" href="pa-plats.html">Träna på plats</a>
       <a class="hide-sm hide-md" href="index.html#monica">Om Monica</a>
       <a class="nav-login" href="https://kurs.rostlabbet.se/login">Logga in</a>
-      <a class="btn" href="#valj">Köp</a>
+      <a class="btn" href="#valj" data-kort="Köp">Köp</a>
     </nav>
   </div>
 </header>

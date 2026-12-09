@@ -7,6 +7,8 @@
   var header=nav.closest('header');
   var links=[].slice.call(nav.querySelectorAll('a.hide-sm'));
   var login=nav.querySelector('a.nav-login');
+  /* kort text på knappen i minsta mobilerna: data-kort på knappen, annars Boka */
+  [].forEach.call(nav.querySelectorAll('a.btn'),function(b){if(!b.getAttribute('data-kort'))b.setAttribute('data-kort','Boka')});
 
   var css='nav.main .nav-toggle{display:none;align-items:center;gap:8px;font:inherit;font-weight:700;letter-spacing:inherit;text-transform:inherit;color:var(--ink,#1A1A1B);background:transparent;border:2px solid var(--ink,#1A1A1B);border-radius:999px;padding:10px 16px 8px;cursor:pointer;white-space:nowrap}'
     +'nav.main .nav-toggle .bars{display:inline-grid;gap:3px}nav.main .nav-toggle .bars i{display:block;width:14px;height:2px;background:currentColor;border-radius:2px}'
@@ -27,7 +29,7 @@
     /* mobil: Logga in flyttar in i menyn */
     +'@media (max-width:600px){nav.main a.nav-login{display:none}.nav-panel a.panel-login{display:block}nav.main .nav-toggle{padding:9px 12px 7px;font-size:.7rem}nav.main{gap:10px}nav.main .btn{padding:10px 14px 8px;font-size:.68rem;letter-spacing:.1em;white-space:nowrap}}'
     /* minsta mobilerna: knappen säger bara Boka (skärmläsare läser fortfarande hela texten) */
-    +'@media (max-width:370px){nav.main .btn{font-size:0;gap:0}nav.main .btn::after{content:"Boka";font-size:.68rem}}'
+    +'@media (max-width:370px){nav.main .btn{font-size:0;gap:0}nav.main .btn::after{content:attr(data-kort);font-size:.68rem}}'
     +'@media (min-width:1400px){.nav-panel{display:none!important}}';
   var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 
