@@ -1,0 +1,377 @@
+<!doctype html>
+<!--
+  RÖSTLABBET – Träna hemma (traning.html): säljsidan för de digitala produkterna.
+  Hit leder annonser och Instagram. Varje produkt har en egen adress:
+    rostlabbet.se/traning#traningspaketet   rostlabbet.se/traning#sjung-smart
+  Köpknapparna går direkt till betalningen i Zenler (kurs.rostlabbet.se/.../buy/plan/...).
+  Till den som ändrar i filen, människa eller AI:
+  - Ändra bara text mellan taggarna. Rör inte design, färger eller kod om det inte uttryckligen efterfrågas.
+  - Ändras ett pris: ändra både texten och data-value på köpknappen (värdet skickas till annonsmätningen).
+  - Lämna alltid tillbaka hela filen.
+  Hjälp: Lisa Jonsson, Head of Happiness.
+-->
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Träna hemma – Röstlabbets träningspaket och Sjung Smart</title>
+<meta name="description" content="Träna rösten hemma med Monica, när det passar dig. Röstlabbets träningspaket 595 kr och kursen Sjung Smart 550 kr. Engångsköp, ingen prenumeration.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Träna rösten hemma med Monica – Röstlabbet">
+<meta property="og:description" content="Träningspaketet med uppvärmning, stretch och Vocal Labs, och kursen Sjung Smart. Engångsköp, ingen prenumeration.">
+<meta property="og:image" content="https://rostlabbet.se/media/traningspaket.png">
+<meta name="theme-color" content="#780000">
+<link rel="icon" type="image/png" href="media/favicon.png">
+<link rel="apple-touch-icon" href="media/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@700&family=Caveat:wght@600&family=League+Spartan:wght@400;600;700;800&family=Libre+Baskerville:ital@1&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+/* Same system as index.html: cream base, Vocal Red bands, Lab Blue buttons with charcoal text. */
+:root{
+  color-scheme:light;
+  --vocal:#780000;
+  --vocal-deep:#5a0000;
+  --signal:#C1121F;
+  --lab:#00A6E6;
+  --cream:#FDF0D5;
+  --cream-2:#F7E4BF;
+  --ink:#1A1A1B;
+  --ink-soft:#4d4542;
+  --line:#e9d2a6;
+  --f-display:"Anton",Impact,"Arial Narrow",sans-serif;
+  --f-script:"Caveat","Segoe Script","Brush Script MT",cursive;
+  --f-label:"League Spartan",Arial,sans-serif;
+  --f-body:"Hanken Grotesk","Segoe UI",Arial,sans-serif;
+  --f-quote:"Libre Baskerville",Georgia,serif;
+  --wrap:1180px;
+  --gutter:clamp(16px,4vw,44px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--f-body);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+a{color:inherit}
+p{margin:0}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gutter)}
+.band{padding-block:clamp(64px,9vw,110px)}
+.red{background:var(--vocal);color:var(--cream)}
+.kicker{font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.34em;font-size:.78rem;margin:0 0 20px;color:var(--signal)}
+.red .kicker{color:var(--cream);opacity:.8}
+h1,h2{font-family:var(--f-display);font-weight:400;text-transform:uppercase;margin:0;text-wrap:balance}
+h2{font-size:clamp(2.4rem,5.6vw,4.2rem);line-height:1.3;color:var(--vocal)}
+.red h2{color:var(--cream)}
+h3{font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:1rem;margin:0 0 8px}
+.script{font-family:var(--f-script);font-weight:600;text-transform:none;letter-spacing:0;color:var(--lab);display:inline-block;transform:rotate(-6deg);line-height:1}
+.lede{font-size:clamp(1.1rem,1.6vw,1.3rem);max-width:56ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:.95rem;text-decoration:none;padding:19px 30px 17px;border-radius:999px;border:2px solid transparent;background:var(--lab);color:var(--ink);transition:transform .15s ease,background .15s ease;text-align:center}
+.btn:hover{background:#2bb8ee;transform:translateY(-2px)}
+.btn .arrow{font-family:var(--f-body);font-size:1.2rem;line-height:0}
+.textlink{font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:.85rem;text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:3px}
+:focus-visible{outline:3px solid var(--lab);outline-offset:3px}
+
+/* header (same as the other pages) */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--cream);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:12px}
+.logo{text-decoration:none;display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1;color:var(--vocal)}
+nav.main{display:flex;align-items:center;gap:28px;font-family:var(--f-label);font-weight:600;text-transform:uppercase;letter-spacing:.12em;font-size:.78rem}
+nav.main a{text-decoration:none}
+nav.main a[aria-current="page"]{color:var(--signal)}
+nav.main a:not(.btn):hover{color:var(--signal)}
+nav.main .btn{padding:12px 20px 10px;font-size:.76rem}
+@media (max-width:900px){nav.main .hide-sm{display:none}}
+nav.main a.nav-login{border:2px solid var(--ink);border-radius:999px;padding:10px 18px 8px;font-weight:700;transition:background .15s,color .15s}
+nav.main a.nav-login:hover{background:var(--ink);color:var(--cream)}
+@media (max-width:900px){nav.main{gap:10px}nav.main a.nav-login{padding:9px 13px 7px;font-size:.7rem}}
+.logo-img{display:block;height:62px;width:auto}
+@media (max-width:700px){.logo-img{height:50px}}
+nav.main a{white-space:nowrap}
+.top .logo{flex-shrink:0}
+nav.main{min-width:0}
+@media (max-width:1080px) and (min-width:901px){nav.main{gap:16px;letter-spacing:.06em;font-size:.72rem}nav.main .btn{padding:11px 14px 9px}nav.main a.nav-login{padding:9px 13px 7px}}
+@media (max-width:1400px){nav.main .hide-md{display:none}}
+nav.main a.nav-strong{font-weight:800}
+
+/* hero */
+.hero .wrap{padding-block:clamp(52px,7vw,90px)}
+.hero h1{font-size:clamp(3.2rem,7.6vw,6rem);line-height:1.12}
+.hero h1 .script{font-size:.46em;display:block;margin:.3em 0 .35em .06em}
+.hero .lede{margin-top:34px}
+.hero-facts{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px;font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;opacity:.9}
+.hero-facts li::before{content:"✓ ";color:var(--lab)}
+
+/* the two products, side by side */
+.picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,32px);margin-top:44px}
+@media (max-width:820px){.picks{grid-template-columns:minmax(0,1fr)}}
+.pick{background:var(--cream);color:var(--ink);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;min-width:0;box-shadow:0 20px 44px rgba(0,0,0,.22)}
+.pick-img{display:block;aspect-ratio:16/9;background:#1A1A1B}
+.pick-img img{display:block;width:100%;height:100%;object-fit:cover}
+.pick-body{padding:clamp(22px,3vw,32px);display:flex;flex-direction:column;flex:1}
+.pick .tag{font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;color:var(--signal);margin-bottom:6px}
+.pick h2,.red .pick h2{font-size:clamp(1.9rem,3.4vw,2.6rem);line-height:1.15;color:var(--vocal)}
+.pick .what{margin-top:12px;color:var(--ink-soft)}
+.pick .price{margin-top:20px;font-family:var(--f-display);font-size:2.6rem;line-height:1;color:var(--vocal)}
+.pick .price small{font-family:var(--f-label);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin-left:8px}
+.pick .act{margin-top:auto;padding-top:22px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.pick .act .btn{align-self:stretch}
+.pick .more{color:var(--vocal)}
+
+/* product details */
+.prod{background:var(--cream)}
+.prod.alt{background:var(--cream-2)}
+.prod-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,80px);align-items:start}
+@media (max-width:860px){.prod-grid{grid-template-columns:minmax(0,1fr)}}
+.prod .under{font-family:var(--f-script);font-weight:600;color:var(--lab);font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.15;margin:6px 0 22px;transform:rotate(-2deg);transform-origin:left}
+.prod .copy p + p{margin-top:16px}
+.prod .copy p{color:var(--ink-soft);max-width:60ch}
+.prod .copy p.strong{color:var(--ink);font-weight:600}
+.box{background:#fffaf0;border:1px solid var(--line);border-radius:18px;padding:clamp(22px,3vw,32px);position:sticky;top:110px}
+@media (max-width:860px){.box{position:static}}
+.box h3{color:var(--vocal)}
+.incl{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:0}
+.incl li{padding:12px 0;border-top:1px solid var(--line);display:grid;gap:2px}
+.incl li:last-child{border-bottom:1px solid var(--line)}
+.incl b{font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.88rem}
+.incl span{color:var(--ink-soft);font-size:.95rem}
+.box .price{margin-top:22px;font-family:var(--f-display);font-size:2.6rem;line-height:1;color:var(--vocal)}
+.box .price small{font-family:var(--f-label);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin-left:8px}
+.box .btn{width:100%;margin-top:18px}
+.box .fine{margin-top:12px;font-size:.9rem;color:var(--ink-soft)}
+.vl{margin-top:22px;padding:14px 18px;border-left:3px solid var(--vocal);background:rgba(255,255,255,.6);border-radius:0 12px 12px 0}
+.vl b{color:var(--vocal)}
+.prod .copy .vl p{color:var(--ink)}
+.parts{margin-top:26px;display:grid;gap:10px}
+.part{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:baseline}
+.part .n{font-family:var(--f-display);font-size:1.8rem;line-height:1;color:var(--signal)}
+.part b{font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.9rem}
+.part span{grid-column:2;color:var(--ink-soft);font-size:.95rem}
+.quote{margin:28px 0 0;padding:0;font-family:var(--f-quote);font-style:italic;color:var(--vocal);font-size:clamp(1.2rem,2vw,1.5rem);line-height:1.45}
+.quote cite{display:block;margin-top:10px;font-family:var(--f-label);font-style:normal;font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;color:var(--ink-soft)}
+
+/* taster */
+.taster .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:clamp(32px,6vw,80px);align-items:center}
+@media (max-width:760px){.taster .wrap{grid-template-columns:minmax(0,1fr)}}
+.taster video{display:block;width:100%;max-width:320px;height:auto;aspect-ratio:9/16;border-radius:18px;background:#111;object-fit:cover}
+.taster .lede{margin-top:18px}
+
+/* faq */
+.faq .wrap{max-width:880px}
+.faq h2{margin-bottom:32px}
+details{border-top:1px solid var(--line);padding-block:20px}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:.95rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--f-display);font-size:1.7rem;line-height:.8;color:var(--signal);transition:transform .2s;flex:none}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:12px;color:var(--ink-soft);max-width:64ch}
+
+/* final */
+.final{text-align:center}
+.final h2{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.3}
+.final .script{font-size:.55em;display:block;margin-top:.2em}
+.final .lede{margin:30px auto 30px}
+.final .ctas{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 18px}
+.final .other{margin-top:34px;font-size:1rem;opacity:.9}
+.final .other a{color:var(--cream);font-weight:700}
+
+footer{background:var(--ink);color:var(--cream)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-block:28px;font-family:var(--f-label);font-size:.76rem;letter-spacing:.12em;text-transform:uppercase}
+footer span{opacity:.75}
+footer nav{display:flex;flex-wrap:wrap;gap:20px}
+footer a{text-decoration:none;opacity:.75}
+footer a:hover{opacity:1}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Röstlabbet, till startsidan">
+      <img class="logo-img" src="media/rostlab-logga.png" alt="Röstlabbet" width="261" height="147">
+    </a>
+    <nav class="main" aria-label="Huvudmeny">
+      <a class="hide-sm nav-strong" href="traning.html" aria-current="page">Träna hemma</a>
+      <a class="hide-sm" href="workshops.html">Boka gruppworkshop</a>
+      <a class="hide-sm" href="coachning.html">1:1-coachning</a>
+      <a class="hide-sm hide-lg" href="pa-plats.html">Träna på plats</a>
+      <a class="hide-sm hide-md" href="index.html#monica">Om Monica</a>
+      <a class="nav-login" href="https://kurs.rostlabbet.se/login">Logga in</a>
+      <a class="btn" href="#valj">Köp</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO + DE TVÅ PRODUKTERNA -->
+<section class="hero red" id="valj">
+  <div class="wrap">
+    <p class="kicker">Röstlabbet · Träna hemma</p>
+    <h1>Träna rösten hemma<span class="script">när det passar dig!</span></h1>
+    <p class="lede">Träna tillsammans med Monica i din egen takt, i mobilen eller på datorn. Välj det som passar dig, betala och sätt igång direkt.</p>
+    <ul class="hero-facts">
+      <li>Engångsköp</li>
+      <li>Ingen prenumeration</li>
+      <li>Träna när du vill</li>
+    </ul>
+
+    <div class="picks">
+      <article class="pick">
+        <a class="pick-img" href="#traningspaketet"><img src="media/traningspaket.png" alt="Röstlabbets träningspaket: uppvärmning, Vocal Labs och stretch, med Monica" width="640" height="357"></a>
+        <div class="pick-body">
+          <p class="tag">Håll igång rösten</p>
+          <h2>Röstlabbets träningspaket</h2>
+          <p class="what">Uppvärmning, stretch och Vocal Labs – dina träningsmodeller. Korta, konkreta pass för dig som vill få kontinuitet i träningen.</p>
+          <p class="price">595 kr <small>engångsköp</small></p>
+          <div class="act">
+            <a class="btn" href="https://kurs.rostlabbet.se/courses/o8zakdvc/buy/plan/236262" data-value="595" rel="noopener">Köp träningspaketet <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="textlink more" href="#traningspaketet">Läs mer</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="pick">
+        <a class="pick-img" href="#sjung-smart"><img src="media/sjung-smart.png" alt="Sjung Smart – digital kurs i hållbar röstträning, en del av Röstlabbet" width="848" height="478"></a>
+        <div class="pick-body">
+          <p class="tag">Hel kurs</p>
+          <h2>Sjung Smart</h2>
+          <p class="what">Ett smartare sätt att repetera en sång – med fokus, struktur och mer sångglädje. Sluta gissa och börja träna med en tydlig metod.</p>
+          <p class="price">550 kr <small>engångsköp</small></p>
+          <div class="act">
+            <a class="btn" href="https://kurs.rostlabbet.se/courses/sjung-smart/buy/plan/203133" data-value="550" rel="noopener">Köp Sjung Smart <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="textlink more" href="#sjung-smart">Läs mer</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- TRÄNINGSPAKETET -->
+<section class="band prod" id="traningspaketet">
+  <div class="wrap prod-grid">
+    <div class="copy">
+      <p class="kicker">Träningspaketet</p>
+      <h2>Röstlabbets träningspaket</h2>
+      <p class="under">Träna rösten hemma – när det passar dig!</p>
+      <p class="strong">Håll igång rösten med korta, konkreta träningspass där du tränar tillsammans med Monica.</p>
+      <p>Paketet innehåller uppvärmning, stretch och Vocal Labs som hjälper dig att utveckla din röst och få kontinuitet i träningen. Du tränar när det passar dig, så ofta du vill.</p>
+      <div class="vl">
+        <p><b>Vocal Labs</b> är din personliga digitala röststudio: guidade träningsmodeller för teknik, kontroll och sound, som du tränar i din egen takt. Du behöver inget mer än hörlurar, lite tid och din röst.</p>
+      </div>
+    </div>
+    <aside class="box" aria-label="Köp träningspaketet">
+      <h3>Det här ingår</h3>
+      <ul class="incl">
+        <li><b>Röstpass – Uppvärmning</b></li>
+        <li><b>Vocal Labs</b><span>Fyra utvalda träningsmodeller.</span></li>
+        <li><b>Röstpass – Stretch</b></li>
+      </ul>
+      <p class="price">595 kr <small>engångsköp</small></p>
+      <a class="btn" href="https://kurs.rostlabbet.se/courses/o8zakdvc/buy/plan/236262" data-value="595" rel="noopener">Köp träningspaketet <span class="arrow" aria-hidden="true">→</span></a>
+      <p class="fine">Engångsköp utan prenumeration. Tillgång till innehållet till och med 30 september 2027.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- SJUNG SMART -->
+<section class="band prod alt" id="sjung-smart">
+  <div class="wrap prod-grid">
+    <div class="copy">
+      <p class="kicker">Hel kurs</p>
+      <h2>Sjung Smart</h2>
+      <p class="under">Sluta gissa – börja lyckas</p>
+      <p class="strong">Att öva på en låt kan kännas som att famla i mörker. Du sjunger, hoppas på det bästa och blir frustrerad när det inte låter som du vill.</p>
+      <p>Sjung Smart är en inspelad träningsmetod för dig som vill repetera en sång med större fokus, mer medvetenhet och mindre gissande. Du får en tydlig struktur som guidar dig genom låten steg för steg, så att du kan stanna upp, lyssna och justera din sång medvetet.</p>
+      <p>Metoden bygger på Monicas 30 års erfarenhet av att utveckla röster. Sessionerna är förinspelade, så du kan pausa, gå tillbaka och träna i din egen takt. Sjung Smart handlar inte om att träna mer, utan om att träna smartare.</p>
+      <div class="parts" aria-label="Kursens delar">
+        <div class="part"><span class="n">1</span><b>Lägg märke till din grund</b><span>Stöd, och två olika sound att prova.</span></div>
+        <div class="part"><span class="n">2</span><b>Forma ditt sound</b><span>Dynamik, sound som ett val, effekter – och vad du gör när det inte funkar.</span></div>
+        <div class="part"><span class="n">3</span><b>Sjung smart</b><span>Få frasen att landa och bygg ett arbetssätt som håller.</span></div>
+        <div class="part"><span class="n">+</span><b>Bonus: Vocal Labs</b><span>Fyra träningsmodeller att fortsätta med.</span></div>
+      </div>
+      <blockquote class="quote">”Märkte skillnad direkt när jag testade övningarna i kursmaterialet! Är helt såld!”<cite>Amanda, efter Sjung Smart</cite></blockquote>
+    </div>
+    <aside class="box" aria-label="Köp Sjung Smart">
+      <h3>Det här ingår</h3>
+      <ul class="incl">
+        <li><b>11 lektioner i tre delar</b><span>Förinspelade, i din egen takt.</span></li>
+        <li><b>Bonus: Vocal Labs</b><span>Fyra träningsmodeller.</span></li>
+      </ul>
+      <p class="price">550 kr <small>engångsköp</small></p>
+      <a class="btn" href="https://kurs.rostlabbet.se/courses/sjung-smart/buy/plan/203133" data-value="550" rel="noopener">Köp Sjung Smart <span class="arrow" aria-hidden="true">→</span></a>
+      <p class="fine">Engångsköp utan prenumeration.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- SMAKPROV -->
+<section class="band taster">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Smakprov</p>
+      <h2>Prova en Vocal Lab</h2>
+      <p class="lede">Så här tränar du med Monica. Sätt på ljudet, sjung med – och prova sedan själv.</p>
+      <p style="margin-top:26px"><a class="btn" href="#valj">Välj ditt paket <span class="arrow" aria-hidden="true">↑</span></a></p>
+    </div>
+    <video src="media/klipp-vocal-lab.mp4" poster="media/klipp-vocal-lab.jpg" controls playsinline preload="none" width="720" height="1280" aria-label="Prova en Vocal Lab med Monica"></video>
+  </div>
+</section>
+
+<!-- FRÅGOR -->
+<section class="band faq" id="fragor" style="background:var(--cream-2)">
+  <div class="wrap">
+    <p class="kicker">Bra att veta</p>
+    <h2>Frågor innan du köper</h2>
+    <details>
+      <summary>Är det en prenumeration?</summary>
+      <p>Nej. Både träningspaketet och Sjung Smart är engångsköp. Du betalar en gång, och inget dras automatiskt efteråt.</p>
+    </details>
+    <details>
+      <summary>Hur kommer jag åt innehållet efter köpet?</summary>
+      <p>Efter köpet loggar du in på kurs.rostlabbet.se. Där finns allt du köpt, i mobilen eller på datorn. Du hittar också "Logga in" högst upp på den här sidan.</p>
+    </details>
+    <details>
+      <summary>Vad är Vocal Labs?</summary>
+      <p>Vocal Labs är din personliga digitala röststudio: guidade träningsmodeller för teknik, kontroll och sound, som du tränar i din egen takt. Vocal Labs ingår i träningspaketet och finns som bonus i Sjung Smart.</p>
+    </details>
+    <details>
+      <summary>Vilken ska jag välja?</summary>
+      <p>Vill du hålla igång rösten regelbundet, välj träningspaketet. Vill du lära dig ett smartare sätt att öva in en låt, välj Sjung Smart. Osäker? <a href="mailto:monica@rostlabbet.se?subject=Vilket%20paket%20passar%20mig%3F">Skriv till Monica</a>, så hjälper hon dig.</p>
+    </details>
+  </div>
+</section>
+
+<!-- AVSLUT -->
+<section class="band red final">
+  <div class="wrap">
+    <h2>Träna smart<span class="script">när det passar dig</span></h2>
+    <p class="lede">Engångsköp, ingen prenumeration. Sätt igång direkt.</p>
+    <div class="ctas">
+      <a class="btn" href="https://kurs.rostlabbet.se/courses/o8zakdvc/buy/plan/236262" data-value="595" rel="noopener">Träningspaketet · 595 kr <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn" href="https://kurs.rostlabbet.se/courses/sjung-smart/buy/plan/203133" data-value="550" rel="noopener">Sjung Smart · 550 kr <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+    <p class="other">Vill du hellre träna med Monica på riktigt? <a href="coachning.html">1:1-coachning</a> · <a href="workshops.html">Workshops</a> · <a href="pa-plats.html">Träna på plats</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Röstlabbet · Monk Produktion · <a href="mailto:monica@rostlabbet.se" style="opacity:1;text-transform:none;letter-spacing:.04em">monica@rostlabbet.se</a></span>
+    <nav aria-label="Sidfot">
+      <a href="https://www.instagram.com/rostlabbet/" rel="noopener">Instagram</a>
+      <a href="index.html">Startsidan</a>
+      <a href="villkor.html">Allmänna villkor</a>
+      <a href="integritetspolicy.html">Integritetspolicy</a>
+      <a href="cookiepolicy.html">Cookies</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="nav.js"></script>
+<script src="sparning.js"></script>
+</body>
+</html>

@@ -1,0 +1,681 @@
+<!doctype html>
+<!--
+  RÖSTLABBET – hemsidan (index.html)
+  Till den som ändrar i filen, människa eller AI:
+  - Ändra bara text mellan taggarna. Rör inte design, färger eller kod om det inte uttryckligen efterfrågas.
+  - Bilder och film ligger i mappen media/.
+  - Lämna alltid tillbaka hela filen.
+  Hjälp: Lisa Jonsson, Head of Happiness.
+-->
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Röstlabbet – röst- och scenutveckling med Monica</title>
+<meta name="description" content="Röst- och scenutveckling med sångpedagogen Monica Christoffersson: 1:1-coachning i studion i Mellbystrand eller online, och workshops för körer, grupper och företag.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Röstlabbet – röst- och scenutveckling med Monica">
+<meta property="og:description" content="1:1-coachning för dig som sjunger, och workshops för körer, grupper och företag. I studion i Mellbystrand eller online.">
+<meta property="og:image" content="https://rostlabbet.se/media/monica-1-1.jpg">
+<meta property="og:url" content="https://rostlabbet.se/">
+<meta name="theme-color" content="#780000">
+<link rel="icon" type="image/png" href="media/favicon.png">
+<link rel="apple-touch-icon" href="media/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@700&family=Caveat:wght@600&family=League+Spartan:wght@400;600;700;800&family=Libre+Baskerville:ital@1&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+/* Layout: röst och scen. Cream base, whole bands in Vocal Red, and a card in the hero that shows what Monica coaches. */
+:root{
+  color-scheme:light;
+  --vocal:#780000;
+  --vocal-deep:#5a0000;
+  --signal:#C1121F;
+  --lab:#00A6E6;
+  --cream:#FDF0D5;
+  --cream-2:#F7E4BF;
+  --ink:#1A1A1B;
+  --ink-soft:#4d4542;
+  --line:#e9d2a6;
+  /* CTA: Lab Blue with charcoal text (white on this blue is too low contrast) */
+  --cta-bg:var(--lab); --cta-fg:var(--ink); --cta-hover:#2bb8ee;
+  --cta-on-red-bg:var(--lab); --cta-on-red-fg:var(--ink); --cta-on-red-hover:#2bb8ee;
+  --f-display:"Anton",Impact,"Arial Narrow",sans-serif;
+  --f-script:"Caveat","Segoe Script","Brush Script MT",cursive;
+  --f-label:"League Spartan",Arial,sans-serif;
+  --f-body:"Hanken Grotesk","Segoe UI",Arial,sans-serif;
+  --f-quote:"Libre Baskerville",Georgia,serif;
+  --f-logo:"Be Vietnam Pro","Arial Black",sans-serif;
+  --wrap:1180px;
+  --gutter:clamp(16px,4vw,44px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--f-body);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+a{color:inherit}
+p{margin:0}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gutter)}
+.band{padding-block:clamp(72px,10vw,128px)}
+.red{background:var(--vocal);color:var(--cream)}
+.kicker{font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.34em;font-size:.78rem;margin:0 0 20px;color:var(--signal)}
+.red .kicker{color:var(--cream);opacity:.8}
+h1,h2{font-family:var(--f-display);font-weight:400;text-transform:uppercase;margin:0;text-wrap:balance}
+h2{font-size:clamp(2.7rem,6.4vw,5rem);line-height:1.36;color:var(--vocal)}
+.red h2{color:var(--cream)}
+h3{font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:1rem;margin:0 0 8px}
+.script{font-family:var(--f-script);font-weight:600;text-transform:none;letter-spacing:0;color:var(--lab);display:inline-block;transform:rotate(-6deg);line-height:1}
+.lede{font-size:clamp(1.1rem,1.6vw,1.32rem);max-width:56ch}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:.95rem;text-decoration:none;padding:19px 30px 17px;border-radius:999px;border:2px solid transparent;background:var(--cta-bg);color:var(--cta-fg);transition:transform .15s ease,background .15s ease;cursor:pointer}
+.btn:hover{background:var(--cta-hover);transform:translateY(-2px)}
+.red .btn{background:var(--cta-on-red-bg);color:var(--cta-on-red-fg)}
+.red .btn:hover{background:var(--cta-on-red-hover)}
+.btn .arrow{font-family:var(--f-body);font-size:1.2rem;line-height:0;transition:transform .15s}
+.btn:hover .arrow{transform:translateX(4px)}
+.btn-line{background:transparent!important;color:inherit!important;border-color:currentColor}
+:focus-visible{outline:3px solid var(--lab);outline-offset:3px}
+
+/* placeholders */
+.ph{background:repeating-linear-gradient(-45deg,rgba(193,18,31,.07) 0 8px,transparent 8px 16px);outline:2px dashed var(--signal);outline-offset:-1px;border-radius:3px;padding:0 .25em}
+.red .ph,.dark .ph{outline-color:var(--cream);background:none}
+
+/* draft bar */
+.draft{background:var(--ink);color:var(--cream);font-family:var(--f-label);font-size:.78rem;letter-spacing:.06em}
+.draft .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;padding-block:8px}
+.draft b{color:#ff8a8a;font-weight:600}
+
+/* header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--cream);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:12px}
+.logo{text-decoration:none;display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1;color:var(--vocal)}
+.logo .word{font-family:var(--f-logo);font-weight:700;font-size:1.6rem;letter-spacing:.01em}
+.logo .word i{font-family:"Times New Roman",Times,serif;font-weight:400;font-style:italic;letter-spacing:0;margin-left:1px}
+.logo .tag{font-family:var(--f-label);font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;margin-top:6px;line-height:1.35;color:var(--ink-soft);white-space:nowrap;text-align:left;padding:0;border-radius:0;background:none;max-width:none}
+nav.main{display:flex;align-items:center;gap:28px;font-family:var(--f-label);font-weight:600;text-transform:uppercase;letter-spacing:.12em;font-size:.78rem}
+nav.main a{text-decoration:none}
+nav.main a:not(.btn):hover{color:var(--signal)}
+nav.main .btn{padding:12px 20px 10px;font-size:.76rem}
+@media (max-width:900px){nav.main .hide-sm{display:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-12vw;top:-20vw;width:60vw;height:60vw;border-radius:50%;border:1px solid rgba(253,240,213,.12);box-shadow:0 0 0 6vw rgba(253,240,213,.03),0 0 0 12vw rgba(253,240,213,.025);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(36px,6vw,80px);align-items:center;padding-block:clamp(56px,8vw,104px)}
+.hero h1{font-size:clamp(3.6rem,8.4vw,7.6rem);line-height:1.14}
+.hero h1 .script{font-size:.5em;margin:.2em 0 0 .06em;display:block;width:max-content;max-width:100%}
+.hero .lede{margin-top:28px}
+.hero .lede strong{font-weight:600;border-bottom:2px solid var(--lab)}
+.hero .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:36px}
+.hero .ctas .sub{font-family:var(--f-label);font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;opacity:.8}
+@media (max-width:1040px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.mcard-wrap{justify-content:flex-start;padding-top:30px}}
+
+/* membership card */
+.mcard-wrap{display:flex;justify-content:center;padding:10px}
+.mcard{position:relative;width:100%;max-width:420px;background:var(--cream);color:var(--ink);border-radius:22px;padding:26px 28px 22px;box-shadow:0 30px 60px rgba(30,0,0,.45),0 2px 0 rgba(255,255,255,.4) inset}
+.mcard-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.mcard .logo .word{font-size:1.25rem}
+.mcard .label{font-family:var(--f-label);font-weight:700;font-size:.64rem;letter-spacing:.3em;text-transform:uppercase;color:var(--signal);text-align:right}
+.mcard .title{font-family:var(--f-display);font-size:3.4rem;line-height:1.1;color:var(--vocal);margin:22px 0 4px;text-transform:uppercase}
+.mcard .month{font-family:var(--f-label);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+.mcard dl{margin:18px 0 0;display:grid;gap:0}
+.mcard dl div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-top:1px dashed #d8bd8d;font-size:.98rem}
+.mcard dt{margin:0}
+.mcard .ben div{position:relative;align-items:center}
+.mcard .ben dt a{color:var(--ink);text-decoration:none;font-weight:700}
+.mcard .ben dt a::after{content:"";position:absolute;inset:0}
+.mcard .ben dt small{display:block;font-size:.82rem;color:var(--ink-soft);margin-top:2px}
+.mcard .ben div:hover dt a{color:var(--vocal);text-decoration:underline}
+.mcard dd{margin:0;white-space:nowrap;font-family:var(--f-display);font-size:1.25rem;color:var(--vocal);font-variant-numeric:tabular-nums}
+.mcard-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:14px}
+.mcard .price{font-family:var(--f-display);font-size:2rem;line-height:1;color:var(--ink)}
+.mcard .price small{font-family:var(--f-label);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;margin-left:4px;color:var(--ink-soft)}
+.stamp{position:absolute;right:-34px;top:-44px;width:124px;height:124px;border-radius:50%;background:var(--lab);color:var(--ink);border:3px solid var(--cream);display:grid;place-items:center;text-align:center;font-family:var(--f-label);font-weight:700;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;line-height:1.2;transform:rotate(-12deg);box-shadow:0 0 0 3px var(--lab),0 10px 24px rgba(0,0,0,.3)}
+@media (max-width:480px){.stamp{right:-8px;top:-46px;width:104px;height:104px;font-size:.68rem}}
+
+/* proof */
+.proof{background:var(--ink);color:var(--cream)}
+.proof .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding-block:clamp(30px,4vw,46px);font-family:var(--f-label);text-transform:uppercase;letter-spacing:.16em;font-size:.82rem;font-weight:600;text-align:center}
+.proof span{padding:4px 16px;border-left:1px solid rgba(253,240,213,.18)}
+.proof span:first-child{border-left:0}
+.proof b{display:block;font-family:var(--f-display);font-weight:400;font-size:clamp(2.2rem,3.6vw,3.2rem);line-height:1.05;white-space:nowrap;letter-spacing:.02em;color:var(--lab);margin:0 0 8px}
+
+/* gym analogy */
+.gym .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px);align-items:start}
+.gym .lede{margin-top:26px;color:var(--ink-soft)}
+.gym-list{display:grid;gap:0;margin-top:6px}
+.gym-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:22px 0;border-top:2px solid var(--vocal)}
+.gym-row:last-child{border-bottom:2px solid var(--vocal)}
+.gym-row span{font-size:1.02rem;color:var(--ink-soft)}
+.gym-row span:last-child{color:var(--ink)}
+.gym-row .h{font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.2em;font-size:.72rem;color:var(--signal)}
+@media (max-width:860px){.gym .wrap{grid-template-columns:1fr}}
+
+/* what's included */
+.incl-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px;margin-bottom:48px}
+.incl-head .lede{max-width:40ch;opacity:.9}
+.incl{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:rgba(253,240,213,.18);border-radius:18px;overflow:hidden}
+.item{background:var(--vocal);padding:30px 26px 32px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.item .n{font-family:var(--f-display);font-size:5rem;line-height:.85;color:var(--cream)}
+.item .n small{font-size:.32em;letter-spacing:.04em;margin-left:4px;opacity:.75}
+.item h3{margin:6px 0 0;font-size:.95rem}
+.item p{font-size:1rem;opacity:.85}
+.item .worth{margin-top:auto;font-family:var(--f-label);font-weight:700;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--vocal);background:var(--cream);align-self:flex-start;padding:6px 10px 4px;border-radius:999px}
+@media (max-width:980px){.incl{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:540px){.incl{grid-template-columns:1fr}}
+
+/* schedule */
+.sched-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,80px);align-items:start}
+.sched-wrap .lede{margin-top:24px;color:var(--ink-soft)}
+.schedule{background:#fffaf0;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 14px 40px rgba(120,0,0,.08)}
+.sched-title{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 22px;background:var(--ink);color:var(--cream);font-family:var(--f-label);text-transform:uppercase;letter-spacing:.2em;font-size:.76rem;font-weight:700}
+.sched-title span:last-child{letter-spacing:.06em;font-weight:400;opacity:.7;text-transform:none;font-family:var(--f-body)}
+.row{display:grid;grid-template-columns:96px 1fr auto;gap:10px 20px;align-items:center;padding:18px 22px;border-top:1px solid var(--line)}
+#sched-items .row:first-child{border-top:0}
+#sched-items .row.empty{grid-template-columns:1fr}
+#sched-items .row.empty a{color:var(--vocal);font-weight:600}
+.tag.tema{background:var(--signal);color:var(--cream)}
+.when{font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;color:var(--vocal);font-variant-numeric:tabular-nums;line-height:1.35}
+.when small{display:block;font-weight:400;color:var(--ink-soft);letter-spacing:.04em}
+.what h3{margin:0 0 2px;font-size:.9rem}
+.what p{font-size:.96rem;color:var(--ink-soft);line-height:1.5}
+.tag{font-family:var(--f-label);font-weight:700;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px 4px;border-radius:999px;white-space:normal;max-width:12em;text-align:center;line-height:1.3}
+.tag.live{background:var(--vocal);color:var(--cream)}
+.tag.q{background:var(--ink);color:var(--cream)}
+.tag.lib{color:var(--vocal);box-shadow:inset 0 0 0 1.5px var(--vocal)}
+@media (max-width:860px){.sched-wrap{grid-template-columns:1fr}}
+@media (max-width:600px){.row{grid-template-columns:1fr auto}.row .what{grid-column:1/-1;order:3}}
+
+/* calm */
+.calm{text-align:center;background:var(--vocal-deep)}
+.calm .script{font-size:clamp(2.4rem,5vw,3.6rem);transform:rotate(-4deg);margin-bottom:14px}
+.calm .lede{margin:26px auto 0}
+
+/* price */
+.price .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px);align-items:center}
+.price .compare{margin-top:26px;display:grid;gap:0;max-width:440px}
+.compare div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--line);font-size:1.02rem}
+.compare div:last-child{border-bottom:1px solid var(--line)}
+.compare .v{font-family:var(--f-display);font-size:1.3rem;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.compare .us .v{color:var(--vocal)}
+.compare .us{font-weight:700}
+.pcard{background:var(--ink);color:var(--cream);border-radius:22px;padding:clamp(28px,4vw,46px);min-width:0;position:relative}
+.pcard .kicker{color:var(--cream);opacity:.7}
+.amount{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.amount .big{font-family:var(--f-display);font-size:clamp(4.6rem,9vw,6.6rem);line-height:.9}
+.amount .per{font-family:var(--f-label);text-transform:uppercase;letter-spacing:.16em;font-size:.88rem}
+.pcard .alt{margin-top:8px;font-size:1rem;opacity:.85}
+.pcard ul{list-style:none;padding:0;margin:28px 0 32px;display:grid;gap:12px}
+.pcard li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:1.02rem}
+.pcard li::before{content:"";width:9px;height:9px;margin-top:9px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 3px rgba(193,18,31,.25)}
+.pcard .btn{width:100%;background:var(--cta-on-red-bg);color:var(--cta-on-red-fg)}
+.pcard .btn:hover{background:var(--cta-on-red-hover)}
+.pcard .fine{margin-top:14px;font-size:.88rem;opacity:.7;text-align:center}
+.pcard .ph{outline-color:var(--cream);background:none}
+@media (max-width:860px){.price .wrap{grid-template-columns:1fr}}
+
+/* monica */
+.monica{background:var(--cream-2)}
+.monica .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(32px,6vw,88px);align-items:start}
+/* fotots överkant i linje med rubriken "Hej, jag heter Monica" */
+.monica .photo{margin-top:calc(40px + .2425 * clamp(2.7rem,6.4vw,5rem))}
+.photo{aspect-ratio:4/5;max-width:100%;border-radius:0;background:linear-gradient(170deg,#2a2a2b,#111);color:var(--cream);display:grid;place-items:end center;padding:26px;font-family:var(--f-label);letter-spacing:.14em;text-transform:uppercase;font-size:.76rem;text-align:center}
+.photo span{outline:2px dashed var(--cream);outline-offset:4px;padding:4px 8px}
+.monica h2{margin-bottom:24px}
+.monica p+p{margin-top:14px}
+blockquote{margin:36px 0 0;padding:0;font-family:var(--f-quote);font-style:italic;color:var(--vocal);font-size:clamp(1.3rem,2.2vw,1.7rem);line-height:1.45}
+.cvt{display:block;margin-top:28px;width:220px;height:auto;max-width:100%}
+blockquote cite{display:block;margin-top:14px;font-family:var(--f-label);font-style:normal;font-weight:700;text-transform:uppercase;letter-spacing:.2em;font-size:.76rem;color:var(--ink)}
+@media (max-width:860px){.monica .wrap{grid-template-columns:1fr}.photo{max-width:340px}.monica .photo{margin-top:0}}
+
+/* voices */
+.voices h2{text-align:center}
+.voices .kicker{text-align:center}
+blockquote.pull{margin-top:32px;padding-left:22px;border-left:3px solid var(--signal);font-size:clamp(1.15rem,1.8vw,1.4rem)}
+.voice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,36px);margin-top:48px}
+.voice{border-top:1px solid rgba(253,240,213,.35);padding-top:22px;min-width:0}
+.voice p{font-family:var(--f-quote);font-style:italic;font-size:1.08rem;line-height:1.55}
+.voice cite{display:block;margin-top:14px;font-family:var(--f-label);font-style:normal;font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;opacity:.8}
+@media (max-width:860px){.voice-grid{grid-template-columns:1fr}}
+
+/* faq */
+.faq .wrap{max-width:880px}
+.faq h2{margin-bottom:36px}
+details{border-top:1px solid var(--line);padding-block:20px}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:.95rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--f-display);font-size:1.7rem;line-height:.8;color:var(--signal);transition:transform .2s;flex:none}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:12px;color:var(--ink-soft);max-width:64ch}
+
+/* more */
+.more{background:var(--cream-2)}
+.more .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,4vw,40px);align-items:start}
+.more .wrap > div:first-child{max-width:640px}
+.more h2{font-size:clamp(2rem,4vw,3rem)}
+.more .intro{margin-top:18px;color:var(--ink-soft)}
+.more-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,24px)}
+@media (max-width:1100px){.more-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.offer{border:1px solid var(--line);background:var(--cream);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.offer .p{font-family:var(--f-display);font-size:1.7rem;color:var(--vocal);line-height:1}
+.offer .p small{font-family:var(--f-label);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);display:block;margin:8px 0 0}
+.offer p{color:var(--ink-soft);font-size:1rem;flex:1}
+.offer a{font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;text-decoration:none;border-bottom:2px solid var(--signal);align-self:flex-start;padding-bottom:3px}
+@media (max-width:860px){.more .wrap{grid-template-columns:1fr}}
+@media (max-width:860px){.more-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* lead capture (hidden until the Zenler funnel is ready) */
+.lead{background:var(--cream-2)}
+.lead .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,64px);align-items:center}
+@media (max-width:860px){.lead .wrap{grid-template-columns:minmax(0,1fr)}}
+.lead .lede{margin-top:20px;color:var(--ink-soft)}
+.lead-box{background:#fffaf0;border:1px solid var(--line);border-radius:18px;padding:clamp(22px,3vw,32px);display:grid;gap:14px;justify-items:start}
+.lead-box .btn{width:100%}
+.lead-box .fine{font-size:.88rem;color:var(--ink-soft)}
+.lead-box .fine a{color:var(--vocal)}
+
+/* final */
+.final{text-align:center}
+.final h2{font-size:clamp(3.2rem,8vw,6.4rem);line-height:1.14}
+.final .script{font-size:.55em;display:block;margin-top:.2em}
+.final .lede{margin:26px auto 36px}
+
+/* video */
+.film{background:var(--ink);color:var(--cream)}
+.film .wrap{display:grid;grid-template-columns:.7fr 1.3fr;gap:clamp(28px,5vw,72px);align-items:center}
+.film h2{color:var(--cream)}
+.film .kicker{color:#ff8a8a}
+.film .lede{margin-top:22px;opacity:.85}
+.film ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px;font-size:1rem}
+.film li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--signal);margin-right:12px;vertical-align:2px}
+.player{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/9;max-width:100%;background:#000;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.player video{display:block;width:100%;height:100%;object-fit:cover}
+.sound{position:absolute;left:16px;bottom:16px;display:inline-flex;align-items:center;gap:10px;font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;padding:13px 18px 11px;border-radius:999px;border:0;background:var(--cream);color:var(--vocal);cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.sound .dot{width:0;height:0;border-left:10px solid var(--vocal);border-top:6px solid transparent;border-bottom:6px solid transparent;margin-top:-2px}
+.live-badge{position:absolute;right:16px;top:16px;font-family:var(--f-label);font-weight:700;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;background:var(--signal);color:var(--cream);padding:6px 10px 4px;border-radius:6px}
+@media (max-width:900px){.film .wrap{grid-template-columns:1fr}.film .player{order:-1}}
+.photo.has-img{padding:0;background:#222;overflow:hidden}
+.photo.has-img img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* mobile */
+.mbar{display:none}
+@media (max-width:700px){
+  body{font-size:17px}
+  .band{padding-block:64px}
+  .top .wrap{padding-block:10px}
+  .logo .word{font-size:1.35rem}
+  nav.main .btn{padding:10px 16px 8px;font-size:.7rem}
+  .hero .wrap{padding-block:44px 56px;gap:44px}
+  .hero h1{font-size:clamp(3.2rem,16vw,4.4rem)}
+  .hero .ctas .btn{width:100%}
+  .hero .ctas .sub{width:100%;text-align:center}
+  .mcard{padding:22px 22px 18px}
+  .mcard .title{font-size:2.8rem}
+  .proof .wrap{grid-template-columns:1fr 1fr;gap:22px 0;font-size:.72rem;letter-spacing:.12em}
+  .proof span{padding:0 10px}
+  .proof span:nth-child(3){border-left:0}
+  .proof b{margin:0 0 4px;font-size:clamp(1.8rem,10vw,2.4rem)}
+  .gym-row{grid-template-columns:1fr;gap:4px;padding:16px 0}
+  .gym-row:first-child{display:none}
+  .gym-row span:first-child{font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.16em;font-size:.7rem;color:var(--signal)}
+  .item{padding:24px 22px}
+  .item .n{font-size:4rem}
+  .compare div{font-size:.95rem}
+  .final .btn{width:100%}
+  .draft{font-size:.7rem}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:12px;align-items:center;justify-content:space-between;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--cream);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(120,0,0,.12);transform:translateY(0);transition:transform .25s ease}
+  .mbar.away{transform:translateY(110%)}
+  .mbar .p{font-family:var(--f-display);font-size:1.5rem;line-height:1;color:var(--vocal)}
+  .mbar .p small{display:block;font-family:var(--f-label);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-top:3px}
+  .mbar .btn{padding:14px 20px 12px;font-size:.8rem}
+}
+
+footer{background:var(--ink);color:var(--cream)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-block:28px;font-family:var(--f-label);font-size:.76rem;letter-spacing:.12em;text-transform:uppercase}
+footer span{opacity:.75}
+footer nav{display:flex;flex-wrap:wrap;gap:20px}
+footer a{text-decoration:none;opacity:.75}
+footer a:hover{opacity:1}
+/* login button in the header */
+nav.main a.nav-login{border:2px solid var(--ink);border-radius:999px;padding:10px 18px 8px;font-weight:700;transition:background .15s,color .15s}
+nav.main a.nav-login:hover{background:var(--ink);color:var(--cream)}
+@media (max-width:900px){nav.main{gap:10px}nav.main a.nav-login{padding:9px 13px 7px;font-size:.7rem}}
+/* Monica's real logo (same as Zenler) */
+.logo-img{display:block;height:62px;width:auto}
+.mcard .logo-img{height:44px}
+@media (max-width:700px){.logo-img{height:50px}}
+/* contact form section */
+.contact h2{font-size:clamp(2rem,4vw,3rem)}
+.contact .intro{margin-top:18px;color:var(--ink-soft);max-width:48ch}
+.contact .mail{margin-top:18px;font-family:var(--f-label);font-weight:700;font-size:1.15rem;letter-spacing:.04em;color:var(--vocal);user-select:all}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,6vw,80px);align-items:end}
+@media (max-width:860px){.contact-grid{grid-template-columns:minmax(0,1fr)}}
+/* nav: never wrap; drop two items on mid-size screens */
+nav.main a{white-space:nowrap}
+.top .logo{flex-shrink:0}
+nav.main{min-width:0}
+@media (max-width:1080px) and (min-width:901px){nav.main{gap:16px;letter-spacing:.06em;font-size:.72rem}nav.main .btn{padding:11px 14px 9px}nav.main a.nav-login{padding:9px 13px 7px}}
+@media (max-width:1400px){nav.main .hide-md{display:none}}
+nav.main a.nav-strong{font-weight:800}
+.peek{margin-top:38px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;font-size:1.05rem;color:var(--cream)}
+.peek-btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:.85rem;text-decoration:none;color:var(--cream);border:2px solid var(--cream);border-radius:999px;padding:15px 24px 13px;transition:background .15s,color .15s}
+.peek-btn:hover{background:var(--cream);color:var(--vocal)}
+/* smakprov: three vertical clips */
+#smakprov{background:var(--cream)}
+#smakprov h2{font-size:clamp(2rem,4vw,3rem)}
+#smakprov .intro{margin-top:14px;color:var(--ink-soft);max-width:52ch}
+.clips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:34px}
+@media (max-width:760px){.clips{grid-template-columns:minmax(0,1fr);max-width:360px;margin-inline:auto}}
+.clip{margin:0;display:grid;gap:10px;min-width:0}
+.clip video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:18px;background:#111;object-fit:cover}
+.clip figcaption{display:grid;gap:2px}
+.clip figcaption b{font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.85rem;color:var(--vocal)}
+.clip figcaption span{color:var(--ink-soft);font-size:.95rem}
+.clips-cta{margin-top:30px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+.clips-cta > span{flex-basis:100%;color:var(--ink-soft)}
+.clips-cta .btn-line{color:var(--vocal)!important}
+/* Sjung Smart as bonus in the price card */
+.pcard .bonus{margin:18px 0 20px;padding:14px 16px;border:2px dashed var(--lab);border-radius:14px;line-height:1.5}
+.pcard .bonus .bl{display:inline-block;margin-right:8px;font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:.72rem;background:var(--lab);color:var(--ink);padding:3px 9px 2px;border-radius:99px}
+.pcard .bonus .val{display:block;margin-top:4px;font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:.75rem;opacity:.85}
+/* guarantee */
+.pcard .guarantee{margin:18px 0 6px;padding:14px 16px;border-radius:14px;background:rgba(253,240,213,.08);line-height:1.5}
+.pcard .guarantee .gl{display:block;margin-bottom:4px;font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:.72rem;color:var(--lab)}
+.pcard .guarantee .sig{display:block;margin-top:4px;font-family:var(--f-script);font-size:1.25rem;color:var(--lab)}
+.hero-g{margin-top:18px;font-size:.95rem;opacity:.9}
+/* offer cards */
+.item .n.sm{font-size:3.4rem;line-height:1}
+.paket{background:var(--cream-2)}
+.paket-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,64px);align-items:center}
+@media (max-width:860px){.paket-grid{grid-template-columns:minmax(0,1fr)}}
+.paket-bild{display:block;border-radius:18px;overflow:hidden;box-shadow:0 24px 50px rgba(120,0,0,.16);transition:transform .2s ease}
+.paket-bild:hover{transform:translateY(-3px)}
+.paket-bild img{display:block;width:100%;height:auto}
+.paket-text h2{margin-bottom:6px}
+.paket-under{font-family:var(--f-script);font-weight:600;color:var(--lab);font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.15;margin:0 0 16px;transform:rotate(-2deg);transform-origin:left}
+.paket-chips{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.paket-chips li{font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:.74rem;border:1.5px solid var(--vocal);color:var(--vocal);border-radius:999px;padding:6px 12px 4px}
+.paket-pris{margin:22px 0 18px;font-family:var(--f-display);font-size:2.4rem;line-height:1;color:var(--vocal)}
+.paket-pris small{font-family:var(--f-label);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin-left:6px}
+.paket-vl{margin:14px 0 0;padding:12px 16px;border-left:3px solid var(--vocal);background:rgba(255,255,255,.55);border-radius:0 12px 12px 0;font-size:1rem;line-height:1.55}
+.paket-vl b{color:var(--vocal)}
+.paket-text .fine{margin-top:14px;font-size:.92rem;color:var(--ink-soft)}
+@media (prefers-reduced-motion:reduce){.paket-bild{transition:none}.paket-bild:hover{transform:none}}
+.item a.go{margin-top:auto;padding-top:8px;font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;text-decoration:none;color:var(--cream);border-bottom:2px solid var(--lab);align-self:flex-start;padding-bottom:3px}
+.item a.go:hover{color:#fff;border-color:#fff}
+</style>
+</head>
+<body>
+<div style="position:sticky;top:0;z-index:99;background:#1A1A1B;color:#FDF0D5;text-align:center;padding:10px 16px;font-family:Arial,sans-serif;font-size:15px">Så här såg startsidan ut före ändringen 9 december 2026. <a href="index.html" style="color:#00A6E6">Se den nya startsidan →</a></div>
+
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Röstlabbet, till toppen">
+      <img class="logo-img" src="media/rostlab-logga.png" alt="Röstlabbet" width="261" height="147">
+    </a>
+    <nav class="main" aria-label="Huvudmeny">
+      <a class="hide-sm nav-strong" href="coachning.html">1:1-coachning</a>
+      <a class="hide-sm" href="workshops.html">Boka gruppworkshop</a>
+      <a class="hide-sm" href="pa-plats.html">Träna på plats</a>
+      <a class="hide-sm" href="#monica">Om Monica</a>
+      <a class="hide-sm hide-md" href="#fragor">Frågor</a>
+      <a class="nav-login" href="https://kurs.rostlabbet.se/login">Logga in</a>
+      <a class="btn" href="coachning.html">Boka coachning</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero red">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Röstlabbet · Monica Christoffersson</p>
+      <h1>Röst<br>Scen<br>Utveckling<span class="script">med Monica</span></h1>
+      <p class="lede">Personlig coachning för dig som sjunger, och workshops för körer, grupper och företag. Mer kraft, kontroll och <strong>trygghet i rösten och på scen</strong>.</p>
+      <div class="ctas">
+        <a class="btn" href="coachning.html">Boka 1:1-coachning <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="sub" href="#erbjudande">Workshops och mer ↓</a>
+      </div>
+    </div>
+
+    <div class="mcard-wrap">
+      <div class="mcard" aria-label="Så kan du jobba med Monica">
+        <div class="mcard-top">
+          <img class="logo-img" src="media/rostlab-logga.png" alt="Röstlabbet" width="261" height="147">
+        </div>
+        <div class="title">Röst &amp; scen</div>
+        <div class="month">Så kan du jobba med Monica</div>
+        <dl class="ben">
+          <div><dt><a href="coachning.html">1:1-coachning</a><small>I studion eller online</small></dt><dd>995 kr</dd></div>
+          <div><dt><a href="workshops.html">Workshops</a><small>För körer och grupper</small></dt><dd>→</dd></div>
+          <div><dt><a href="workshops.html#foretag">Rösten på jobbet</a><small>Workshops för företag</small></dt><dd>→</dd></div>
+          <div><dt><a href="pa-plats.html">Träna på plats</a><small>Vocal Workout, öppet för alla</small></dt><dd>→</dd></div>
+          <div><dt><a href="#traningspaket">Träna hemma</a><small>Röstlabbets träningspaket</small></dt><dd>595 kr</dd></div>
+        </dl>
+        <div class="stamp" aria-hidden="true">Studio<br>scen och<br>online</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="proof">
+  <div class="wrap">
+    <span><b>30+</b>år med röst och scen</span>
+    <span><b>1000-tals</b>röster coachade</span>
+    <span><b>CVT</b>Authorised Teacher</span>
+    <span><b>1:1</b>i studion eller online</span>
+  </div>
+</div>
+
+<!-- WHAT YOU WANT -->
+<section class="band gym">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Röst- och scenutveckling</p>
+      <h2>Vad vill du utveckla?</h2>
+      <p class="lede">En röst växer av rätt träning och någon som hör vad du behöver. Monica utgår från dig och det du vill just nu, på scen, i kören eller i studion.</p>
+      <blockquote class="pull">”Träning utan att tänka på att det är träning.”<cite>Deltagare, Vocal Workout</cite></blockquote>
+    </div>
+    <div class="gym-list">
+      <div class="gym-row"><span class="h">Du vill</span><span class="h">Vi jobbar med</span></div>
+      <div class="gym-row"><span>Få mer kraft, lätthet eller uthållighet</span><span>Teknik och verktyg som gör sången enklare och mer hållbar</span></div>
+      <div class="gym-row"><span>Få koll på en låt, en fras eller ett sound</span><span>Övningar och konkret feedback som du kan använda direkt</span></div>
+      <div class="gym-row"><span>Känna dig tryggare på scen</span><span>Uttryck, närvaro och förberedelse inför scenen</span></div>
+      <div class="gym-row"><span>Utvecklas tillsammans med din kör eller grupp</span><span>En workshop med ett tema som passar er</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFERS -->
+<section class="band red" id="erbjudande">
+  <div class="wrap">
+    <div class="incl-head">
+      <div>
+        <p class="kicker">Jobba med Monica</p>
+        <h2>Så kan vi ses</h2>
+      </div>
+    </div>
+    <div class="incl">
+      <div class="item">
+        <span class="n">1:1</span>
+        <h3>Sångcoachning</h3>
+        <p>Personlig coachning för din röst, i studion i Mellbystrand eller online via Zoom. 50 minuter, 995 kr.</p>
+        <a class="go" href="coachning.html">Läs mer och boka →</a>
+      </div>
+      <div class="item">
+        <span class="n sm">Kör</span>
+        <h3>Workshops för körer och grupper</h3>
+        <p>Ett pass för er kör, ensemble eller grupp, med ett tema som passar er. På plats eller digitalt.</p>
+        <a class="go" href="workshops.html">Läs om workshops →</a>
+      </div>
+      <div class="item">
+        <span class="n sm">Jobb</span>
+        <h3>Rösten på jobbet</h3>
+        <p>Workshops för företag och yrkespersoner: en energikick för teamet, eller mer kraft, tydlighet och hållbarhet i rösten.</p>
+        <a class="go" href="workshops.html#foretag">Workshops för företag →</a>
+      </div>
+      <div class="item">
+        <span class="n sm">Live</span>
+        <h3>Vocal Workout på plats</h3>
+        <p>Ett längre träningspass, ungefär en timme, där vi ses på riktigt och Monica anpassar passet efter gruppen. Öppet för alla.</p>
+        <a class="go" href="pa-plats.html">Se kommande pass →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRÄNINGSPAKETET: säljs i Zenler (engångsköp). Tillgång t.o.m. 30 sep 2027. -->
+<section class="band paket" id="traningspaket">
+  <div class="wrap paket-grid">
+    <a class="paket-bild" href="https://rostlabbet.newzenler.com/courses/o8zakdvc" rel="noopener"><img src="media/traningspaket.png" alt="Röstlabbets träningspaket: uppvärmning, Vocal Labs (träningsmodeller) och stretch, med Monica" width="640" height="357" loading="lazy"></a>
+    <div class="paket-text">
+      <p class="kicker">Nytt · Träna hemma</p>
+      <h2>Röstlabbets träningspaket</h2>
+      <p class="paket-under">Träna rösten hemma – när det passar dig!</p>
+      <p class="lede">Korta, konkreta träningspass för dig som vill hålla igång och utveckla rösten hemma: uppvärmning, stretch och Vocal Labs.</p>
+      <p class="paket-vl"><b>Vocal Labs</b> är din personliga digitala röststudio: guidade träningsmodeller för teknik, kontroll och sound, som du tränar i din egen takt. Du behöver inget mer än hörlurar, lite tid och din röst.</p>
+      <ul class="paket-chips"><li>Uppvärmning</li><li>Stretch</li><li>Vocal Labs – dina träningsmodeller</li></ul>
+      <p class="paket-pris">595 kr <small>inkl. moms, engångsköp</small></p>
+      <a class="btn" href="https://rostlabbet.newzenler.com/courses/o8zakdvc" rel="noopener">Köp träningspaketet <span class="arrow" aria-hidden="true">→</span></a>
+      <p class="fine">Tillgång till innehållet till och med 30 september 2027.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="smakprov">
+  <div class="wrap">
+    <p class="kicker">Smakprov</p>
+    <h2>Träna en stund med Monica</h2>
+    <p class="intro">Så här låter det när Monica coachar. Tryck på en film och sätt på ljudet.</p>
+    <div class="clips">
+      <figure class="clip">
+        <video src="media/klipp-starkare-rost.mp4" poster="media/klipp-starkare-rost.jpg" controls playsinline preload="none" width="720" height="1280"></video>
+        <figcaption><b>Vill du ha en starkare röst?</b><span>Därför ger kontinuitet resultat.</span></figcaption>
+      </figure>
+      <figure class="clip">
+        <video src="media/klipp-intonation.mp4" poster="media/klipp-intonation.jpg" controls playsinline preload="none" width="720" height="1280"></video>
+        <figcaption><b>Träffar du tonen, eller nästan?</b><span>Ett intonationstips vid pianot.</span></figcaption>
+      </figure>
+      <figure class="clip">
+        <video src="media/klipp-vocal-lab.mp4" poster="media/klipp-vocal-lab.jpg" controls playsinline preload="none" width="720" height="1280"></video>
+        <figcaption><b>Prova en Vocal Lab med mig</b><span>Vocal Labs är dina träningsmodeller. Sjung med, sedan provar du själv.</span></figcaption>
+      </figure>
+    </div>
+    <p class="clips-cta"><span>Fler filmer och tips delar Monica på Instagram.</span><a class="btn btn-line" href="https://www.instagram.com/rostlabbet/" rel="noopener">Följ på Instagram <span class="arrow" aria-hidden="true">→</span></a><a class="btn" href="coachning.html">Boka 1:1-coachning <span class="arrow" aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
+<!-- MONICA -->
+<section class="band monica" id="monica">
+  <div class="wrap">
+    <div class="photo has-img"><img src="media/monica-skratt.jpg" alt="Monica skrattar med armarna i kors, i svartvitt" width="1600" height="2000" loading="lazy"></div>
+    <div>
+      <p class="kicker">Din coach</p>
+      <h2>Hej, jag heter Monica</h2>
+      <p>Jag har arbetat med sång, röst och scen i över 30 år och har mött tusentals röster, på scener, i studior, i replokaler och i lektionsrum. Röster med olika drömmar och förutsättningar, men med samma längtan: att få låta mer som sig själv.</p>
+      <p>Min drivkraft är att göra röstutveckling begriplig, trygg och tillgänglig. Teknik är inget stelt, utan ett verktyg som gör dig friare, starkare och modigare i ditt uttryck.</p>
+      <p>Därför startade jag Röstlabbet: en plats där du kan träna smart, på dina villkor, med struktur, motivation och andra sångare omkring dig.</p>
+      <p>Hör gärna av dig: <a data-kontakt href="mailto:monica@rostlabbet.se" style="color:var(--vocal);font-weight:600">monica@rostlabbet.se</a></p>
+      <blockquote>”Det här är en plats där röster får växa, låta och ta plats. På riktigt.”<cite>Monica Christoffersson, sångpedagog</cite></blockquote>
+      <img class="cvt" src="media/cvt-authorised-teacher.png" alt="Complete Vocal Technique, Authorised Teacher" width="300" height="124" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- VOICES -->
+<section class="band red voices">
+  <div class="wrap">
+    <p class="kicker">Från sångare som tränat med Monica</p>
+    <h2>Det här säger de</h2>
+    <div class="voice-grid">
+      <div class="voice"><p>”Märkte skillnad direkt när jag testade övningarna i kursmaterialet! Är helt såld!”</p><cite>Amanda, efter Sjung Smart</cite></div>
+      <div class="voice"><p>”Monica har alltid en förmåga att lyfta mig och nå de mål jag vill med min sång.”</p><cite>Qica, artist · individuell coaching</cite></div>
+      <div class="voice"><p>”Det bästa med kursen? Monicas energi, hennes lyhördhet till allas unika behov och den tillåtande miljön!”</p><cite>Kursdeltagare · anonym utvärdering</cite></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="band faq" id="fragor">
+  <div class="wrap">
+    <p class="kicker">Vanliga frågor</p>
+    <h2>Innan du bokar</h2>
+    <details><summary>Vem passar coachningen för?</summary><p>Dig från 16 år som vill utveckla din röst, oavsett om du precis har börjat sjunga eller har stått på scen i många år.</p></details>
+    <details><summary>Vilken nivå behöver jag vara på?</summary><p>Ingen särskild. Röstlabbet är för alla som sjunger, från dig som precis börjat i kör till dig som stått på scen i många år.</p></details>
+    <details><summary>Var ses vi?</summary><p>I Monicas studio i Mellbystrand eller online via Zoom. Workshops för körer, grupper och företag kan ske på plats hos er eller digitalt.</p></details>
+    <details><summary>Vad kostar det?</summary><p>En session på 50 minuter kostar 995 kr. Det finns också paket med 3 eller 5 sessioner. <a href="coachning.html#priser">Se alla priser</a>.</p></details>
+    <details><summary>Jag är ny. Hur börjar jag?</summary><p>Berätta lite om dig på <a href="coachning.html">sidan om 1:1-coachning</a>. Monica hör av sig och bokar in ett kort hej-samtal på 10 minuter innan din första session.</p></details>
+    <details><summary>Kan Monica komma till vår kör, grupp eller arbetsplats?</summary><p>Ja. Läs om <a href="workshops.html">workshops</a>, eller skriv till Monica så berättar hon mer om upplägg och pris.</p></details>
+    <details><summary>Hur kontaktar jag Monica?</summary><p>Mejla till <a data-kontakt href="mailto:monica@rostlabbet.se">monica@rostlabbet.se</a>, så svarar Monica så snart hon kan.</p></details>
+  </div>
+</section>
+
+<!-- E-POSTINSAMLING: funneln "Röstlabbets - Nyhetsbrev" i Zenler. -->
+<section class="band lead" id="gratis">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Nyhetsbrev</p>
+      <h2>Häng med i Röstlabbet</h2>
+      <p class="lede">Rösttips, glimtar från Monicas vardag som sångpedagog och koll på vad som är på gång. Direkt i din inkorg.</p>
+    </div>
+    <div class="lead-box">
+      <h3>Gratis nyhetsbrev</h3>
+      <a class="btn" href="https://kurs.rostlabbet.se/f/ggqtwxd9">Jag hänger med <span class="arrow" aria-hidden="true">→</span></a>
+      <p class="fine">Du får mejl från Monica om röst och sång. Du kan avsluta när du vill. <a href="integritetspolicy.html">Integritetspolicy</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="band red final">
+  <div class="wrap">
+    <h2>Ta plats<span class="script">med din röst</span></h2>
+    <p class="lede">Boka en session med Monica i studion i Mellbystrand/Halmstad eller online.</p>
+    <a class="btn" href="coachning.html">Boka 1:1-coachning <span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<section class="band contact" id="kontakt">
+  <div class="wrap contact-grid">
+    <div>
+      <p class="kicker">Kontakt</p>
+      <h2>Frågor? Hör av dig</h2>
+      <p class="intro">Vill du boka 1:1-coachning, en workshop för din kör eller arbetsplats, eller undrar du något? Skriv till Monica här, så svarar hon så snart hon kan.</p>
+      <p class="mail">monica@rostlabbet.se</p>
+    </div>
+    <div class="contact-cta">
+      <a class="btn" data-kontakt="1:1-coachning" href="mailto:monica@rostlabbet.se">Skriv till Monica <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Röstlabbet · Monk Produktion · <a href="mailto:monica@rostlabbet.se" style="opacity:1;text-transform:none;letter-spacing:.04em">monica@rostlabbet.se</a></span>
+    <nav aria-label="Sidfot">
+      <a href="https://www.instagram.com/rostlabbet/" rel="noopener">Instagram</a>
+      <a href="villkor.html">Allmänna villkor</a>
+      <a href="integritetspolicy.html">Integritetspolicy</a>
+      <a href="cookiepolicy.html">Cookies</a>
+      <button type="button" class="linkbtn" id="consent-open">Cookieinställningar</button>
+    </nav>
+  </div>
+</footer>
+
+<script>
+document.addEventListener("play",function(e){var v=e.target;if(!v.closest||!v.closest(".clips"))return;Array.prototype.forEach.call(document.querySelectorAll(".clips video"),function(o){if(o!==v)o.pause()});},true);
+</script>
+<script src="formular.js"></script>
+<script src="nav.js"></script>
+<script src="sparning.js"></script>
+</body>
+</html>

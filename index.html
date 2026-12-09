@@ -402,6 +402,24 @@ nav.main a.nav-strong{font-weight:800}
 .paket-pris small{font-family:var(--f-label);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin-left:6px}
 .paket-vl{margin:14px 0 0;padding:12px 16px;border-left:3px solid var(--vocal);background:rgba(255,255,255,.55);border-radius:0 12px 12px 0;font-size:1rem;line-height:1.55}
 .paket-vl b{color:var(--vocal)}
+.final-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 18px}
+.paket-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px clamp(28px,5vw,64px);align-items:end}
+@media (max-width:860px){.paket-head{grid-template-columns:minmax(0,1fr)}}
+.paket .paket-vl{margin-top:28px;max-width:820px}
+.picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,32px);margin-top:40px}
+@media (max-width:820px){.picks{grid-template-columns:minmax(0,1fr)}}
+.pick{background:#fffaf0;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;min-width:0;box-shadow:0 20px 44px rgba(120,0,0,.12)}
+.pick-img{display:block;aspect-ratio:16/9;background:#1A1A1B}
+.pick-img img{display:block;width:100%;height:100%;object-fit:cover}
+.pick-body{padding:clamp(22px,3vw,32px);display:flex;flex-direction:column;flex:1}
+.pick .tag{font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;color:var(--signal);margin-bottom:6px;padding:0;max-width:none;text-align:left;border-radius:0;background:none}
+.pick h3{font-family:var(--f-display);font-weight:400;font-size:clamp(1.8rem,3.2vw,2.4rem);line-height:1.15;letter-spacing:0;color:var(--vocal);margin:0}
+.pick .what{margin-top:10px;color:var(--ink-soft)}
+.pick .price{margin-top:18px;font-family:var(--f-display);font-size:2.4rem;line-height:1;color:var(--vocal)}
+.pick .price small{font-family:var(--f-label);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin-left:8px}
+.pick .act{margin-top:auto;padding-top:20px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.pick .act .btn{align-self:stretch}
+.pick .more{font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:.85rem;text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:3px;color:var(--vocal)}
 .paket-text .fine{margin-top:14px;font-size:.92rem;color:var(--ink-soft)}
 @media (prefers-reduced-motion:reduce){.paket-bild{transition:none}.paket-bild:hover{transform:none}}
 .item a.go{margin-top:auto;padding-top:8px;font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;text-decoration:none;color:var(--cream);border-bottom:2px solid var(--lab);align-self:flex-start;padding-bottom:3px}
@@ -417,13 +435,14 @@ nav.main a.nav-strong{font-weight:800}
       <img class="logo-img" src="media/rostlab-logga.png" alt="Röstlabbet" width="261" height="147">
     </a>
     <nav class="main" aria-label="Huvudmeny">
-      <a class="hide-sm nav-strong" href="coachning.html">1:1-coachning</a>
+      <a class="hide-sm nav-strong" href="traning.html">Träna hemma</a>
       <a class="hide-sm" href="workshops.html">Boka gruppworkshop</a>
-      <a class="hide-sm" href="pa-plats.html">Träna på plats</a>
-      <a class="hide-sm" href="#monica">Om Monica</a>
+      <a class="hide-sm" href="coachning.html">1:1-coachning</a>
+      <a class="hide-sm hide-lg" href="pa-plats.html">Träna på plats</a>
+      <a class="hide-sm hide-md" href="#monica">Om Monica</a>
       <a class="hide-sm hide-md" href="#fragor">Frågor</a>
       <a class="nav-login" href="https://kurs.rostlabbet.se/login">Logga in</a>
-      <a class="btn" href="coachning.html">Boka coachning</a>
+      <a class="btn" href="traning.html">Träna hemma</a>
     </nav>
   </div>
 </header>
@@ -436,10 +455,10 @@ nav.main a.nav-strong{font-weight:800}
     <div>
       <p class="kicker">Röstlabbet · Monica Christoffersson</p>
       <h1>Röst<br>Scen<br>Utveckling<span class="script">med Monica</span></h1>
-      <p class="lede">Personlig coachning för dig som sjunger, och workshops för körer, grupper och företag. Mer kraft, kontroll och <strong>trygghet i rösten och på scen</strong>.</p>
+      <p class="lede">Träna rösten hemma med Monica, när det passar dig. Eller ses på riktigt: workshops för körer, grupper och företag, och personlig coachning. Mer kraft, kontroll och <strong>trygghet i rösten och på scen</strong>.</p>
       <div class="ctas">
-        <a class="btn" href="coachning.html">Boka 1:1-coachning <span class="arrow" aria-hidden="true">→</span></a>
-        <a class="sub" href="#erbjudande">Workshops och mer ↓</a>
+        <a class="btn" href="traning.html">Träna hemma <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="sub" href="#erbjudande">Workshops och coachning ↓</a>
       </div>
     </div>
 
@@ -451,11 +470,12 @@ nav.main a.nav-strong{font-weight:800}
         <div class="title">Röst &amp; scen</div>
         <div class="month">Så kan du jobba med Monica</div>
         <dl class="ben">
-          <div><dt><a href="coachning.html">1:1-coachning</a><small>I studion eller online</small></dt><dd>995 kr</dd></div>
+          <div><dt><a href="traning.html#traningspaketet">Träna hemma</a><small>Röstlabbets träningspaket</small></dt><dd>595 kr</dd></div>
+          <div><dt><a href="traning.html#sjung-smart">Sjung Smart</a><small>Hel kurs, i din egen takt</small></dt><dd>550 kr</dd></div>
           <div><dt><a href="workshops.html">Workshops</a><small>För körer och grupper</small></dt><dd>→</dd></div>
           <div><dt><a href="workshops.html#foretag">Rösten på jobbet</a><small>Workshops för företag</small></dt><dd>→</dd></div>
+          <div><dt><a href="coachning.html">1:1-coachning</a><small>I studion eller online</small></dt><dd>995 kr</dd></div>
           <div><dt><a href="pa-plats.html">Träna på plats</a><small>Vocal Workout, öppet för alla</small></dt><dd>→</dd></div>
-          <div><dt><a href="#traningspaket">Träna hemma</a><small>Röstlabbets träningspaket</small></dt><dd>595 kr</dd></div>
         </dl>
         <div class="stamp" aria-hidden="true">Studio<br>scen och<br>online</div>
       </div>
@@ -471,6 +491,49 @@ nav.main a.nav-strong{font-weight:800}
     <span><b>1:1</b>i studion eller online</span>
   </div>
 </div>
+
+<!-- TRÄNA HEMMA: de digitala produkterna (säljs i Zenler). Allt om dem: traning.html -->
+<section class="band paket" id="traningspaket">
+  <div class="wrap">
+    <div class="paket-head">
+      <div>
+        <p class="kicker">Nytt · Träna hemma</p>
+        <h2>Träna rösten hemma</h2>
+        <p class="paket-under">när det passar dig!</p>
+      </div>
+      <p class="lede">Två digitala sätt att träna med Monica. Engångsköp utan prenumeration – köp och sätt igång direkt, i mobilen eller på datorn.</p>
+    </div>
+    <div class="picks">
+      <article class="pick">
+        <a class="pick-img" href="traning.html#traningspaketet"><img src="media/traningspaket.png" alt="Röstlabbets träningspaket: uppvärmning, Vocal Labs (träningsmodeller) och stretch, med Monica" width="640" height="357" loading="lazy"></a>
+        <div class="pick-body">
+          <p class="tag">Håll igång rösten</p>
+          <h3>Röstlabbets träningspaket</h3>
+          <p class="what">Uppvärmning, stretch och Vocal Labs – dina träningsmodeller.</p>
+          <p class="price">595 kr <small>engångsköp</small></p>
+          <div class="act">
+            <a class="btn" href="https://kurs.rostlabbet.se/courses/o8zakdvc/buy/plan/236262" data-value="595" rel="noopener">Köp träningspaketet <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="more" href="traning.html#traningspaketet">Läs mer</a>
+          </div>
+        </div>
+      </article>
+      <article class="pick">
+        <a class="pick-img" href="traning.html#sjung-smart"><img src="media/sjung-smart.png" alt="Sjung Smart – digital kurs i hållbar röstträning, en del av Röstlabbet" width="848" height="478" loading="lazy"></a>
+        <div class="pick-body">
+          <p class="tag">Hel kurs</p>
+          <h3>Sjung Smart</h3>
+          <p class="what">Ett smartare sätt att repetera en sång – med fokus, struktur och mer sångglädje.</p>
+          <p class="price">550 kr <small>engångsköp</small></p>
+          <div class="act">
+            <a class="btn" href="https://kurs.rostlabbet.se/courses/sjung-smart/buy/plan/203133" data-value="550" rel="noopener">Köp Sjung Smart <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="more" href="traning.html#sjung-smart">Läs mer</a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="paket-vl"><b>Vocal Labs</b> är din personliga digitala röststudio: guidade träningsmodeller för teknik, kontroll och sound, som du tränar i din egen takt. Du behöver inget mer än hörlurar, lite tid och din röst.</p>
+  </div>
+</section>
 
 <!-- WHAT YOU WANT -->
 <section class="band gym">
@@ -502,12 +565,6 @@ nav.main a.nav-strong{font-weight:800}
     </div>
     <div class="incl">
       <div class="item">
-        <span class="n">1:1</span>
-        <h3>Sångcoachning</h3>
-        <p>Personlig coachning för din röst, i studion i Mellbystrand eller online via Zoom. 50 minuter, 995 kr.</p>
-        <a class="go" href="coachning.html">Läs mer och boka →</a>
-      </div>
-      <div class="item">
         <span class="n sm">Kör</span>
         <h3>Workshops för körer och grupper</h3>
         <p>Ett pass för er kör, ensemble eller grupp, med ett tema som passar er. På plats eller digitalt.</p>
@@ -520,6 +577,12 @@ nav.main a.nav-strong{font-weight:800}
         <a class="go" href="workshops.html#foretag">Workshops för företag →</a>
       </div>
       <div class="item">
+        <span class="n">1:1</span>
+        <h3>Sångcoachning</h3>
+        <p>Personlig coachning för din röst, i studion i Mellbystrand eller online via Zoom. 50 minuter, 995 kr.</p>
+        <a class="go" href="coachning.html">Läs mer och boka →</a>
+      </div>
+      <div class="item">
         <span class="n sm">Live</span>
         <h3>Vocal Workout på plats</h3>
         <p>Ett längre träningspass, ungefär en timme, där vi ses på riktigt och Monica anpassar passet efter gruppen. Öppet för alla.</p>
@@ -529,23 +592,6 @@ nav.main a.nav-strong{font-weight:800}
   </div>
 </section>
 
-<!-- TRÄNINGSPAKETET: säljs i Zenler (engångsköp). Tillgång t.o.m. 30 sep 2027. -->
-<section class="band paket" id="traningspaket">
-  <div class="wrap paket-grid">
-    <a class="paket-bild" href="https://rostlabbet.newzenler.com/courses/o8zakdvc" rel="noopener"><img src="media/traningspaket.png" alt="Röstlabbets träningspaket: uppvärmning, Vocal Labs (träningsmodeller) och stretch, med Monica" width="640" height="357" loading="lazy"></a>
-    <div class="paket-text">
-      <p class="kicker">Nytt · Träna hemma</p>
-      <h2>Röstlabbets träningspaket</h2>
-      <p class="paket-under">Träna rösten hemma – när det passar dig!</p>
-      <p class="lede">Korta, konkreta träningspass för dig som vill hålla igång och utveckla rösten hemma: uppvärmning, stretch och Vocal Labs.</p>
-      <p class="paket-vl"><b>Vocal Labs</b> är din personliga digitala röststudio: guidade träningsmodeller för teknik, kontroll och sound, som du tränar i din egen takt. Du behöver inget mer än hörlurar, lite tid och din röst.</p>
-      <ul class="paket-chips"><li>Uppvärmning</li><li>Stretch</li><li>Vocal Labs – dina träningsmodeller</li></ul>
-      <p class="paket-pris">595 kr <small>inkl. moms, engångsköp</small></p>
-      <a class="btn" href="https://rostlabbet.newzenler.com/courses/o8zakdvc" rel="noopener">Köp träningspaketet <span class="arrow" aria-hidden="true">→</span></a>
-      <p class="fine">Tillgång till innehållet till och med 30 september 2027.</p>
-    </div>
-  </div>
-</section>
 
 <section class="band" id="smakprov">
   <div class="wrap">
@@ -636,7 +682,7 @@ nav.main a.nav-strong{font-weight:800}
   <div class="wrap">
     <h2>Ta plats<span class="script">med din röst</span></h2>
     <p class="lede">Boka en session med Monica i studion i Mellbystrand/Halmstad eller online.</p>
-    <a class="btn" href="coachning.html">Boka 1:1-coachning <span class="arrow" aria-hidden="true">→</span></a>
+    <div class="final-ctas"><a class="btn" href="coachning.html">Boka 1:1-coachning <span class="arrow" aria-hidden="true">→</span></a><a class="btn btn-line" href="traning.html">Träna hemma <span class="arrow" aria-hidden="true">→</span></a></div>
   </div>
 </section>
 

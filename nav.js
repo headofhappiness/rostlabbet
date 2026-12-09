@@ -21,6 +21,7 @@
     +'.nav-panel a.panel-login{display:none}'
     /* 1100–1399: fyra punkter i raden + Meny */
     +'@media (max-width:1399px){nav.main .nav-toggle{display:inline-flex}}'
+    +'@media (max-width:1399px){nav.main a.hide-lg{display:none}}'
     /* under 1100: bara Meny, Logga in och Boka coachning */
     +'@media (max-width:1099px){nav.main a.hide-sm{display:none}}'
     /* mobil: Logga in flyttar in i menyn */
